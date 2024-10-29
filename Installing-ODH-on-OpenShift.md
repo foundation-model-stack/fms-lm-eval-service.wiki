@@ -157,3 +157,53 @@ NAME                                         READY   STATUS    RESTARTS   AGE
 kubeflow-training-operator-dc9cf9bb5-595xx   1/1     Running   0          4h50m
 kueue-controller-manager-66768ccc94-4xq4v    1/1     Running   0          4h51m
 ```
+
+### 5. Configure your Kueue minimum requirements 
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+    flavors:
+    - name: "cpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 5
+      - name: "memory"
+        nominalQuota: 20Gi
+      - name: "nvidia.com/gpu"
+        nominalQuota: 5
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
+EOF
+```
