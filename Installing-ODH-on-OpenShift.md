@@ -31,7 +31,7 @@ spec:
   name: opendatahub-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: opendatahub-operator.v2.17.0
+  startingCSV: opendatahub-operator.v2.19.0
 EOF
 ```
 
@@ -57,7 +57,7 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.1
+  startingCSV: servicemeshoperator.v2.6.2
 EOF
 ```
 And then check it with:
@@ -68,26 +68,34 @@ watch oc get pods -n openshift-operators
 ### 3. Install DSCI
 ```
 cat << EOF | oc apply -f -
+piVersion: dscinitialization.opendatahub.io/v1
 kind: DSCInitialization
-apiVersion: dscinitialization.opendatahub.io/v1
 metadata:
   name: default-dsci
+  labels:
+    app.kubernetes.io/created-by: opendatahub-operator
+    app.kubernetes.io/instance: default
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: dscinitialization
+    app.kubernetes.io/part-of: opendatahub-operator
 spec:
   applicationsNamespace: opendatahub
+  devFlags:
+    logmode: production
   monitoring:
-    managementState: Managed
     namespace: opendatahub
+    managementState: Managed
   serviceMesh:
     auth:
       audiences:
-      - https://kubernetes.default.svc
+        - 'https://kubernetes.default.svc'
     controlPlane:
       metricsCollection: Istio
       name: data-science-smcp
       namespace: istio-system
     managementState: Managed
   trustedCABundle:
-    customCABundle: ""
+    customCABundle: ''
     managementState: Managed
 EOF
 ```
