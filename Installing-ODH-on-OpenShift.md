@@ -68,7 +68,7 @@ watch oc get pods -n openshift-operators
 ### 3. Install DSCI
 ```
 cat << EOF | oc apply -f -
-piVersion: dscinitialization.opendatahub.io/v1
+apiVersion: dscinitialization.opendatahub.io/v1
 kind: DSCInitialization
 metadata:
   name: default-dsci
