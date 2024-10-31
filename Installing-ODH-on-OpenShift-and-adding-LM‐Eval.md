@@ -31,7 +31,7 @@ spec:
   name: opendatahub-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: opendatahub-operator.v2.19.0
+  startingCSV: opendatahub-operator.v2.20.0
 EOF
 ```
 
@@ -63,6 +63,38 @@ EOF
 And then check it with:
 ```
 watch oc get pods -n openshift-operators
+```
+2.2 Install the serverless operator
+```
+cat <<EOF | kubectl apply -f -
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openshift-serverless
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: serverless-operators
+  namespace: openshift-serverless
+spec: {}
+---
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: serverless-operator
+  namespace: openshift-serverless
+spec:
+  channel: stable 
+  name: serverless-operator 
+  source: redhat-operators 
+  sourceNamespace: openshift-marketplace 
+EOF
+```
+And then check it with:
+```
+watch oc get pods -n openshift-serverless
 ```
 
 ### 3. Install DSCI
@@ -123,7 +155,7 @@ spec:
     datasciencepipelines:
       managementState: Removed
     kserve:
-      managementState: Removed
+      managementState: Managed
       serving:
         ingressGateway:
           certificate:
@@ -141,7 +173,7 @@ spec:
     trainingoperator:
       managementState: Managed
     trustyai:
-      managementState: Removed
+      managementState: Managed
     workbenches:
       managementState: Removed
 EOF
@@ -153,9 +185,12 @@ watch oc get pods -n opendatahub
 You should see these pods:
 ```
 oc get pods -n opendatahub
-NAME                                         READY   STATUS    RESTARTS   AGE
-kubeflow-training-operator-dc9cf9bb5-595xx   1/1     Running   0          4h50m
-kueue-controller-manager-66768ccc94-4xq4v    1/1     Running   0          4h51m
+NAME                                                            READY   STATUS    RESTARTS   AGE
+kserve-controller-manager-5766998974-mjxjc                      1/1     Running   0          21m
+kubeflow-training-operator-5dbf85f955-j9cf6                     1/1     Running   0          5h26m
+kueue-controller-manager-5449d484c7-phmm6                       1/1     Running   0          5h27m
+odh-model-controller-688594d55b-qwfxm                           1/1     Running   0          22m
+trustyai-service-operator-controller-manager-5d7f76d9fb-8xc2r   1/1     Running   0          21m
 ```
 
 ### 5. Configure your Kueue minimum requirements 
