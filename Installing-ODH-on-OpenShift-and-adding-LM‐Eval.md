@@ -301,7 +301,7 @@ lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 # Cleanup
 Cleanup your lmevaljob(s), for example:
 ```
-oc delete lmevaljob evaljob-sample
+oc delete lmevaljob evaljob-sample -n lm-eval-test
 ```
 Cleanup of your Kueue resouces, if you want that:
 ```
