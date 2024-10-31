@@ -257,37 +257,11 @@ EOF
 ### 6. Configure LM-Eval
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
-6.1 Create a namespace to use.  (Note, it can't use default or opendatahub)
+6.1 Create a namespace to use.  (Note, it can't use default namespace until Ted Chang's PR is approved and part of ODH)
 ```
 oc create namespace lm-eval-test
 ```
 
-6.2 use `oc edit` to edit your dsc to add the LM-Eval components:
-```
-oc edit dsc default-dsc
-```
-And make your trustyai section look like this:
-```
-    trustyai:
-      devFlags:
-        manifests:
-          - contextDir: config
-            sourcePath: ''
-            uri: https://github.com/trustyai-explainability/trustyai-service-operator/tarball/main
-      managementState: Managed
-```
-6.3 Watch the trustyai pod start up like this:
-```
-watch oc get pods -n opendatahub
-```
-and it should look like this:
-```
-oc get pods -n opendatahub
-NAME                                                            READY   STATUS    RESTARTS   AGE
-kubeflow-training-operator-5777956bdf-zqx55                     1/1     Running   0          168m
-kueue-controller-manager-79d84c6c4c-25j4j                       1/1     Running   0          170m
-trustyai-service-operator-controller-manager-64f667c594-t6zt5   1/1     Running   0          27s
-```
 ### 7. Submit a sample LM-Eval job
 ```
 cat <<EOF | kubectl apply -f -
