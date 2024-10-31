@@ -2,7 +2,18 @@
 
 Note, this is the method I use to get LM-Eval installed.  It's not the only method and I'm not even sure it's the best method, but perhaps you can leverage it to quickly get an environment up and running.
 
-0. Pre-reqs:
+# Table of Contents
+* [Prerequisites]()
+* [Install ODH with Fast Channel]()
+* [Install the DSCI prerequisite Operators]()
+* [Install DSCi]()
+* [Install the DSC]()
+* [Configure your Kueue minimum requirements]()
+* [Configure LM-Eval]()
+* [Submit a sample LM-Eval job]()
+* [Cleanup]()
+
+0. Prerequisites
 
 0.1 Need an OpenShift Cluster
 
@@ -97,7 +108,7 @@ And then check it with:
 watch oc get pods -n openshift-serverless
 ```
 
-### 3. Install DSCI
+### 3. Install DSCi
 ```
 cat << EOF | oc apply -f -
 apiVersion: dscinitialization.opendatahub.io/v1
@@ -313,4 +324,71 @@ pod/evaljob-sample   1/1     Running   0          25s
 NAME                                               STATE
 lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 ```
+# Cleanup
+Cleanup your lmevaljob(s), for example:
+```
+oc delete lmevaljob evaljob-sample
+```
+Cleanup of your Kueue resouces, if you want that:
+```
+cat <<EOF | kubectl delete -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "cpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 5
+      - name: "memory"
+        nominalQuota: 20Gi
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
+EOF
+```
+Cleanup of dsc items (if you want that)
+```
+oc delete dsc default-dsc
+```
+Cleanup of DSCI (if you want that)
+```
+oc delete dsci default-dsci
+```
+Cleanup of ODH operators (if you want that)  Note!  The csv versions update on occasion, do `oc get csv` to get latest version(s).
 
+```
+oc delete sub authorino-operator opendatahub-operator servicemeshoperator -n openshift-operators
+oc delete sub serverless-operator -n openshift-serverless
+oc delete csv authorino-operator.v0.13.0 opendatahub-operator.v2.20.0 servicemeshoperator.v2.6.2 -n openshift-operators
+oc delete csv serverless-operator.v1.34.0 -n openshift-serverless
+```
