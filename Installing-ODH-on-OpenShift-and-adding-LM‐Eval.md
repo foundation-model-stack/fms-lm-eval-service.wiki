@@ -15,7 +15,7 @@ Note, this is the method I use to get LM-Eval installed.  It's not the only meth
 
 ### 0. Prerequisites
 
-0.1 Need an OpenShift Cluster
+0.1 Need an OpenShift Cluster.  (Mine was OpenShift 4.16.11)
 
 0.2 Logged onto the OpenShift UI. Note, I install everything from the command line, but I need the UI to get the "Copy login command" to get the oc login token.
 
