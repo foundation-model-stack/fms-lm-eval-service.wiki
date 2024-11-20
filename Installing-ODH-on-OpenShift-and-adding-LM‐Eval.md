@@ -234,7 +234,7 @@ apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
 metadata:
   name: lq-trainer
-  namespace: default
+  namespace: lm-eval-test
 spec:
   clusterQueue: cq-small
 ---
@@ -331,7 +331,7 @@ apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
 metadata:
   name: lq-trainer
-  namespace: default
+  namespace: lm-eval-test
 spec:
   clusterQueue: cq-small
 ---
