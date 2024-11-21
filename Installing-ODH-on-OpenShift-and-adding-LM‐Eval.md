@@ -363,6 +363,6 @@ Cleanup of ODH operators (if you want that)  Note!  The csv versions update on o
 ```
 oc delete sub authorino-operator opendatahub-operator servicemeshoperator -n openshift-operators
 oc delete sub serverless-operator -n openshift-serverless
-oc delete csv authorino-operator.v0.13.0 opendatahub-operator.v2.20.0 servicemeshoperator.v2.6.2 -n openshift-operators
+oc delete csv authorino-operator.v0.13.0 opendatahub-operator.v2.21.0 servicemeshoperator.v2.6.3 -n openshift-operators
 oc delete csv serverless-operator.v1.34.0 -n openshift-serverless
 ```
