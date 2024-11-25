@@ -42,13 +42,13 @@ spec:
   name: opendatahub-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: opendatahub-operator.v2.20.0
+  startingCSV: opendatahub-operator.v2.21.0
 EOF
 ```
 
 You can check it started with:
 ```
-watch oc get pods -n openshift-operators
+watch oc get pods,csv -n openshift-operators
 ```
 
 ### 2. Install the DSCI prerequisite Operators
@@ -68,12 +68,12 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.2
+  startingCSV: servicemeshoperator.v2.6.3
 EOF
 ```
 And then check it with:
 ```
-watch oc get pods -n openshift-operators
+watch oc get pods,csv -n openshift-operators
 ```
 2.2 Install the serverless operator
 ```
