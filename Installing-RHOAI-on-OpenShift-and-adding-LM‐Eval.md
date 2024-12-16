@@ -2,8 +2,7 @@ Refer to the Red Hat docs here for more detail:
 https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.12/html-single/installing_and_uninstalling_openshift_ai_self-managed/index
 
 Table of Contents
-* [Prerequisites](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#0-prerequisit
-es)
+* [Prerequisites](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#0-prerequisites)
 * [Install the Red Hat OpenShift AI Operator](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#1-install-the-red-hat-openshift-ai-operator)
 * [Monitor DSCI](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#2-monitor-dsci)
 * [Install the Red Hat OpenShift AI components via DSC](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#3-install-the-red-hat-openshift-ai-components-via-dsc)
