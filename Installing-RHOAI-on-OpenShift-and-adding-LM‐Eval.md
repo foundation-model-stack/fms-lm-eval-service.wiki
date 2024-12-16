@@ -70,7 +70,40 @@ and it should look something like this:
 NAME                              READY   STATUS    RESTARTS   AGE
 istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          13m
 ```
-1.4 Create a subscription (Recommend changing installPlanApproval to Manual in production)
+1.4 Install the serverless operator
+```
+cat <<EOF | kubectl apply -f -
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openshift-serverless
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: serverless-operators
+  namespace: openshift-serverless
+spec: {}
+---
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: serverless-operator
+  namespace: openshift-serverless
+spec:
+  channel: stable 
+  name: serverless-operator 
+  source: redhat-operators 
+  sourceNamespace: openshift-marketplace 
+EOF
+```
+And then check it with:
+```
+watch oc get pods,csv -n openshift-serverless
+```
+
+1.5 Create a subscription (Recommend changing installPlanApproval to Manual in production)
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
@@ -136,6 +169,8 @@ spec:
     workbenches:
       managementState: Removed
     trainingoperator:
+      managementState: Managed
+    trustyai:
       managementState: Managed
 EOF
 ```
