@@ -205,9 +205,12 @@ watch oc get pods -n redhat-ods-applications
 ```
 Will return:
 ```
-NAME                                          READY   STATUS    RESTARTS   AGE
-kubeflow-training-operator-77b578788c-bbgfk   1/1     Running   0          22h
-kueue-controller-manager-6b44689c95-r6qnq     1/1     Running   0          22h
+NAME                                                            READY   STATUS    RESTARTS   AGE
+kserve-controller-manager-7784c9878b-4fkv9                      1/1     Running   0          51s
+kubeflow-training-operator-cb487d469-s78ch                      1/1     Running   0          2m11s
+kueue-controller-manager-5fb585c7c4-zpdcj                       1/1     Running   0          4m21s
+odh-model-controller-7b57f4b9d8-ztrgx                           1/1     Running   0          5m6s
+trustyai-service-operator-controller-manager-5745f74966-2hc2z   1/1     Running   0          2m16
 ```
 
 
