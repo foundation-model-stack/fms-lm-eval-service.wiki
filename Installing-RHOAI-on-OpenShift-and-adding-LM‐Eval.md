@@ -2,10 +2,15 @@ Refer to the Red Hat docs here for more detail:
 https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.12/html-single/installing_and_uninstalling_openshift_ai_self-managed/index
 
 Table of Contents
-* []()
-* []()
-* []()
-* []()
+* [Prerequisites](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#0-prerequisit
+es)
+* [Install the Red Hat OpenShift AI Operator](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#1-install-the-red-hat-openshift-ai-operator)
+* [Monitor DSCI](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#2-monitor-dsci)
+* [Install the Red Hat OpenShift AI components via DSC](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#3-install-the-red-hat-openshift-ai-components-via-dsc)
+* [Check that everything is running](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#4-check-that-everything-is-running)
+* [TBD - Kueue setup]()
+* [Configure LM-Eval](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-configure-lm-eval)
+* [Clenaup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
 
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.14.17)
