@@ -58,12 +58,12 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.2
+  startingCSV: servicemeshoperator.v2.6.4
 EOF
 ```
 and make sure it works:
 ```
-watch oc get pods -n openshift-operators
+watch oc get pods,csv -n openshift-operators
 ```
 and it should look something like this:
 ```
@@ -88,7 +88,7 @@ EOF
 ```
 And watch that it starts:
 ```
-watch oc get pods -n redhat-ods-operator
+watch oc get pods,csv -n redhat-ods-operator
 ```
 
 ## 2. Monitor DSCI
