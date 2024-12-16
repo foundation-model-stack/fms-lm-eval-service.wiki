@@ -212,13 +212,53 @@ kueue-controller-manager-5fb585c7c4-zpdcj                       1/1     Running 
 odh-model-controller-7b57f4b9d8-ztrgx                           1/1     Running   0          5m6s
 trustyai-service-operator-controller-manager-5745f74966-2hc2z   1/1     Running   0          2m16
 ```
+## 6. Configure LM-Eval
+See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
+6.1 Create a namespace to use. (Note, it can't use default namespace until Ted Chang's PR is approved and part of ODH)
+```
+oc create namespace lm-eval-test
+```
+6.2. Submit a sample LM-Eval job
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: LMEvalJob
+metadata:
+  name: evaljob-sample
+  namespace: lm-eval-test
+spec:
+  model: hf
+  modelArgs:
+  - name: pretrained
+    value: google/flan-t5-base
+  taskList:
+    taskRecipes:
+    - card:
+        name: "cards.wnli"
+      template: "templates.classification.multi_class.relation.default"
+  logSamples: true
+EOF
+```
+And then watch that it starts and runs:
+```
+watch oc get pods,lmevaljobs -n lm-eval-test
+```
+And once it pulls the image and runs for about 5 minutes it should look like this:
+```
+oc get pods,lmevaljobs -n lm-eval-test                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
+
+NAME                 READY   STATUS    RESTARTS   AGE
+pod/evaljob-sample   1/1     Running   0          25s
+
+NAME                                               STATE
+lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
+```
 
 ## 7. Cleanup
-7.1 Cleanup of your pytorchjob and cm:
+7.1 Cleanup of your lmevaljob(s), for example
 ```
-oc delete pytorchjob ted-kfto-sft  -n default
-oc delete cm my-config -n default
+oc delete lmevaljob evaljob-sample -n lm-eval-test
 ```
 7.2 Cleanup of your Kueue resouces, if you want that:
 ```
@@ -237,8 +277,14 @@ oc delete dsci default-dsci
 ```
 7.5 Cleanup of the Operators (if you want that)
 ```
+oc delete sub servicemeshoperator -n openshift-operators
+oc delete sub serverless-operator -n openshift-serverless
+oc delete csv servicemeshoperator.v2.6.3 -n openshift-operators
+oc delete csv serverless-operator.v1.34.1 -n openshift-serverless
+oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
 oc delete sub rhods-operator -n redhat-ods-operator
-oc delete csv rhods-operator.2.12.0 -n redhat-ods-operator
+oc delete csv rhods-operator.2.16.0 -n redhat-ods-operator
+oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
 ```
 7.6 Cleanup of the operatorgroup
 ```
