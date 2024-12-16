@@ -42,7 +42,7 @@ spec:
   name: opendatahub-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: opendatahub-operator.v2.21.0
+  startingCSV: opendatahub-operator.v2.22.0
 EOF
 ```
 
@@ -68,7 +68,7 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.3
+  startingCSV: servicemeshoperator.v2.6.4
 EOF
 ```
 And then check it with:
