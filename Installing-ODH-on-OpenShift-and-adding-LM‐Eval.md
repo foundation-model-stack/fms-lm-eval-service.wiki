@@ -184,11 +184,6 @@ spec:
     trainingoperator:
       managementState: Managed
     trustyai:
-      devFlags:
-        manifests:
-          - contextDir: config
-            sourcePath: overlays/rhoai
-            uri: 'https://github.com/ruivieira/trustyai-service-operator/tarball/test/rhoai-2.16.1'
       managementState: Managed
     workbenches:
       managementState: Removed
