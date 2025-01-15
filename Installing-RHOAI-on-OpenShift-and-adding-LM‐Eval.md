@@ -237,6 +237,8 @@ metadata:
   name: evaljob-sample
   namespace: lm-eval-test
 spec:
+  allowOnline: true
+  allowCodeExecution: true
   model: hf
   modelArgs:
   - name: pretrained
