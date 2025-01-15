@@ -8,7 +8,7 @@ Note, this is the method I use to get LM-Eval installed.  It's not the only meth
 * [Install the DSCI prerequisite Operators](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#2-install-the-dsci-prerequisite-operators)
 * [Install DSCi](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#3-install-dsci)
 * [Install the DSC](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#4-install-the-dsc)
-#* [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#5-configure-your-kueue-minimum-requirements)
+# * [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#5-configure-your-kueue-minimum-requirements)
 * [Configure LM-Eval](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#6-configure-lm-eval)
 * [Submit a sample LM-Eval job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#7-submit-a-sample-lm-eval-job)
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#cleanup)
