@@ -236,7 +236,7 @@ apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
 metadata:
   name: lq-trainer
-  namespace: lm-eval-test
+  namespace: default
 spec:
   clusterQueue: cq-small
 ---
@@ -283,7 +283,7 @@ apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
   name: evaljob-sample
-  namespace: lm-eval-test
+  namespace: default
 spec:
   allowOnline: true
   allowCodeExecution: true
@@ -302,11 +302,11 @@ EOF
 
 And then watch that it starts and runs:
 ```
-watch oc get pods,lmevaljobs -n lm-eval-test
+watch oc get pods,lmevaljobs -n default
 ```
 And once it pulls the image and runs for about 5 minutes it should look like this:
 ```
-oc get pods,lmevaljobs -n lm-eval-test                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
+oc get pods,lmevaljobs -n default                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
 
 NAME                 READY   STATUS    RESTARTS   AGE
 pod/evaljob-sample   1/1     Running   0          25s
@@ -317,7 +317,7 @@ lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 # Cleanup
 Cleanup your lmevaljob(s), for example:
 ```
-oc delete lmevaljob evaljob-sample -n lm-eval-test
+oc delete lmevaljob evaljob-sample -n default
 ```
 Cleanup of your Kueue resouces, if you want that:
 ```
@@ -347,7 +347,7 @@ apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
 metadata:
   name: lq-trainer
-  namespace: lm-eval-test
+  namespace: default
 spec:
   clusterQueue: cq-small
 ---
