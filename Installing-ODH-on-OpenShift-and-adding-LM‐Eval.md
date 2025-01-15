@@ -275,6 +275,14 @@ lmes-pod-image: quay.io/trustyai/ta-lmes-job:v1.30.0
 to
 lmes-pod-image: quay.io/trustyai/ta-lmes-job:v1.31.0
 ```
+6.3 Then restart your trustai-service-operator by killing the pod. For example:
+```
+oc get pods -n opendatahub |grep trustyai
+```
+and then
+```
+oc delete pod trustyai-service-operator-controller-manager-5f85dfbd95-5cwst -n opendatahub
+```
 
 ### 7. Submit a sample LM-Eval job
 ```
