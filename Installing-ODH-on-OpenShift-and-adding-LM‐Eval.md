@@ -205,6 +205,8 @@ trustyai-service-operator-controller-manager-5d7f76d9fb-8xc2r   1/1     Running 
 ```
 
 ### 5. Configure your Kueue minimum requirements 
+
+Note - skip this for now until we get Kueue going soon...  steps to follow later.
 ```
 cat <<EOF | kubectl apply -f -
 apiVersion: kueue.x-k8s.io/v1beta1
@@ -261,7 +263,7 @@ For right now, to get LM-Eval going, we need to swap in a new pod image by doing
 
 6.1 Turn off the ODH operator so the configmap doesn't get overwritten
 ```
-oc scale deploy opendatahub-operator-controller-manager -n opendatahub --replicas=0
+oc scale deploy opendatahub-operator-controller-manager -n openshift-operators --replicas=0
 ``` 
 6.2 Update the configmap to reflect the latest available image:
 ```
