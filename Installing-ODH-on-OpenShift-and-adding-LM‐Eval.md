@@ -8,7 +8,7 @@ Note, this is the method I use to get LM-Eval installed.  It's not the only meth
 * [Install the DSCI prerequisite Operators](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#2-install-the-dsci-prerequisite-operators)
 * [Install DSCi](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#3-install-dsci)
 * [Install the DSC](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#4-install-the-dsc)
-* [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#5-configure-your-kueue-minimum-requirements)
+#* [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#5-configure-your-kueue-minimum-requirements)
 * [Configure LM-Eval](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#6-configure-lm-eval)
 * [Submit a sample LM-Eval job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#7-submit-a-sample-lm-eval-job)
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#cleanup)
@@ -257,9 +257,21 @@ EOF
 ### 6. Configure LM-Eval
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
-6.1 Create a namespace to use.  (Note, it can't use default namespace until Ted Chang's PR is approved and part of ODH)
+For right now, to get LM-Eval going, we need to swap in a new pod image by doing these steps
+
+6.1 Turn off the ODH operator so the configmap doesn't get overwritten
 ```
-oc create namespace lm-eval-test
+oc scale deploy opendatahub-operator-controller-manager -n opendatahub --replicas=0
+``` 
+6.2 Update the configmap to reflect the latest available image:
+```
+oc edit cm trustyai-service-operator-config -n opendatahub
+```
+and change:
+```
+lmes-pod-image: quay.io/trustyai/ta-lmes-job:v1.30.0
+to
+lmes-pod-image: quay.io/trustyai/ta-lmes-job:v1.31.0
 ```
 
 ### 7. Submit a sample LM-Eval job
@@ -271,6 +283,8 @@ metadata:
   name: evaljob-sample
   namespace: lm-eval-test
 spec:
+  allowOnline: true
+  allowCodeExecution: true
   model: hf
   modelArgs:
   - name: pretrained
