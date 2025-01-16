@@ -406,7 +406,16 @@ lmeval-arceasy-test         0/1     Completed   0          14m
 ```
 oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/downloader-flan-20newsgroups.yaml
 ```
-2.2 Apply the unitxt yaml: 
+1.2 Check for when it's complete
+```
+watch oc get pods -n test
+```
+2.3 Delete the lmeval-downloader pod
+```
+oc delete pod lmeval-downloader -n test
+```
+
+2.4 Apply the unitxt yaml: 
 
 ```
 cat << EOF | oc apply -f -
