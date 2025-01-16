@@ -391,7 +391,7 @@ spec:
         - name: UNITXT_DEFAULT_VERBOSITY
           value: "debug"
 EOF
-
+```
 It should start up a pod
 ```
 oc get pods -n test
