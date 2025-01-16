@@ -458,6 +458,11 @@ lmeval-unitxt-test         0/1     Completed   0          14m
 Cleanup your lmevaljob(s), for example:
 ```
 oc delete lmevaljob evaljob-sample -n default
+oc delete lmevaljob lmeval-arceasy-test lmeval-unitxt-test -n test
+```
+Cleanup your unitxt pvc
+```
+oc delete pvc lmeval-data -n test
 ```
 Cleanup of your Kueue resouces, if you want that:
 ```
