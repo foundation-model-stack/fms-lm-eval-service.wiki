@@ -322,6 +322,128 @@ pod/evaljob-sample   1/1     Running   0          25s
 NAME                                               STATE
 lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 ```
+
+# OFFLINE Testing
+Essentially I'm following the instructions from here:  https://github.com/trustyai-explainability/reference/blob/main/lm-eval/LM-EVAL-NEXT.md#testing-local-mode-offline
+
+0.1 Create a test namespace
+```
+oc create namespace test
+oc project test
+```
+0.2 Create a pvc to contain the offline models/etc.
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/pvc.yaml
+```
+0.3 check it:
+```
+oc get pvc -n test
+```
+And it should look something like this:
+```
+NAME          STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS                   AGE
+lmeval-data   Bound    pvc-6ff1abbf-a995-459a-8e9d-f98e5bf1c2ae   20Gi       RWO            portworx-watson-assistant-sc   29s
+```
+
+1. UNITEXT Testing
+
+1.1 Deploy a Pod that will copy the models and datasets to the PVC:
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/downloader-flan-20newsgroups.yaml
+```
+1.2 Check for when it's complete
+```
+watch oc get pods -n test
+```
+1.3 Delete the lmeval-downloader pod
+```
+oc delete pod lmeval-downloader -n test
+```
+
+1.4 Apply the yaml for the ARCEasy
+cat << EOF | oc apply -f -
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: LMEvalJob
+metadata:
+  name: "lmeval-arceasy-test"
+  labels:
+    opendatahub.io/dashboard: "true"
+    lmevaltests: "vllm"
+spec:
+  model: hf
+  modelArgs:
+    - name: pretrained
+      value: "/opt/app-root/src/hf_home/flan"
+  taskList:
+    taskNames:
+      - "arc_easy"
+  logSamples: true
+  offline:
+    storage:
+      pvcName: "lmeval-data"
+  pod:
+    container:
+      env:
+        - name: HF_HUB_VERBOSITY
+          value: "debug"
+        - name: UNITXT_DEFAULT_VERBOSITY
+          value: "debug"
+EOF
+
+It should start up a pod
+```
+oc get pods -n test
+```
+and it'll look like this:
+```
+lmeval-arceasy-test         0/1     Completed   0          14m
+```
+
+2. Testing UNITXT  (This takes awhile)
+
+2.1 Using the same pvc as above, apply the unitxt loader
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/downloader-flan-20newsgroups.yaml
+```
+2.2 Apply the unitxt yaml: 
+
+```
+cat << EOF | oc apply -f -
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: LMEvalJob
+metadata:
+  name: "lmeval-unitxt-test"
+spec:
+  model: hf
+  modelArgs:
+    - name: pretrained
+      value: "/opt/app-root/src/hf_home/flan"
+  taskList:
+    taskRecipes:
+      - card:
+          name: "cards.20_newsgroups_short"
+        template: "templates.classification.multi_class.title"
+  logSamples: true
+  offline:
+    storage:
+      pvcName: "lmeval-data"
+  pod:
+    container:
+      env:
+        - name: HF_HUB_VERBOSITY
+          value: "debug"
+        - name: UNITXT_DEFAULT_VERBOSITY
+          value: "debug"
+EOF
+```
+And the pod should start up:
+```
+oc get pods -n test
+```
+And it'll look like this:
+```
+lmeval-unitxt-test         0/1     Completed   0          14m
+```
 # Cleanup
 Cleanup your lmevaljob(s), for example:
 ```
