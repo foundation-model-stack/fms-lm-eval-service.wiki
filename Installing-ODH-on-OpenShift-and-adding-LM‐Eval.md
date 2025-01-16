@@ -350,7 +350,8 @@ lmeval-data   Bound    pvc-6ff1abbf-a995-459a-8e9d-f98e5bf1c2ae   20Gi       RWO
 
 1.1 Deploy a Pod that will copy the models and datasets to the PVC:
 ```
-oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/downloader-flan-20newsgroups.yaml
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/disconnected-flan-arceasy.yaml
+
 ```
 1.2 Check for when it's complete
 ```
@@ -394,7 +395,7 @@ EOF
 ```
 It should start up a pod
 ```
-oc get pods -n test
+watch oc get pods -n test
 ```
 and it'll look like this:
 ```
@@ -449,7 +450,7 @@ EOF
 ```
 And the pod should start up:
 ```
-oc get pods -n test
+watch oc get pods -n test
 ```
 And it'll look like this:
 ```
