@@ -11,6 +11,7 @@ Note, this is the method I use to get LM-Eval installed.  It's not the only meth
 * [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#5-configure-your-kueue-minimum-requirements)
 * [Configure LM-Eval](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#6-configure-lm-eval)
 * [Submit a sample LM-Eval job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#7-submit-a-sample-lm-eval-job)
+* [OFFLINE Testing](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#offline-testing)
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-ODH-on-OpenShift-and-adding-LM%E2%80%90Eval#cleanup)
 
 ### 0. Prerequisites
