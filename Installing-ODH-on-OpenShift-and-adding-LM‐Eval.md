@@ -356,12 +356,13 @@ oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/
 ```
 watch oc get pods -n test
 ```
-1.3 Delete the lmeval-downloader pod
+1.3 Delete the lmeval-downloader pod once it's complete:
 ```
 oc delete pod lmeval-downloader -n test
 ```
 
 1.4 Apply the yaml for the ARCEasy
+```
 cat << EOF | oc apply -f -
 apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
