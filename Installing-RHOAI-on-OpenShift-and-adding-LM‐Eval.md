@@ -9,7 +9,7 @@ Table of Contents
 * [Check that everything is running](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#4-check-that-everything-is-running)
 * [TBD - Kueue setup]()
 * [Configure LM-Eval](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-configure-lm-eval)
-* [Clenaup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
+* [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
 
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.14.17)
