@@ -221,6 +221,29 @@ kueue-controller-manager-5fb585c7c4-zpdcj                       1/1     Running 
 odh-model-controller-7b57f4b9d8-ztrgx                           1/1     Running   0          5m6s
 trustyai-service-operator-controller-manager-5745f74966-2hc2z   1/1     Running   0          2m16
 ```
+
+## Temporary 2.16.0 patch
+Due to problems with the current 2.16.0 release, you need to do the following
+
+Temp step 1.  Edit the trustyai service configmap to use a new pod image
+``` 
+oc edit cm trustyai-service-operator-config -n redhat-ods-applications
+```
+and change
+```
+lmes-pod-image: quay.io/trustyai_testing/ta-lmes-job-rhoai-2.16.1:latest
+TO
+quay.io/trustyai/ta-lmes-job:v1.31.1
+```
+Temp step 2.  Restart the trustai pod so it uses the updated configmap
+```
+oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=0
+```
+and then start it back up again:
+```
+oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=1
+```
+
 ## 6. Configure LM-Eval
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
