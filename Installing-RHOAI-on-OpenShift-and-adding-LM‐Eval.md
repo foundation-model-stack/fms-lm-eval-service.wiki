@@ -247,10 +247,32 @@ oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-appli
 ## 6. Configure LM-Eval
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
-6.1 Create a namespace to use. (Note, it can't use default namespace until Ted Chang's PR is approved and part of ODH)
+6.1 For online jobs (that pull the model from hugging face on their own) you need to turn on 
 ```
-oc create namespace lm-eval-test
+  lmes-allow-code-execution: "true"
+  lmes-allow-online: "true"
 ```
+To do that, edit the configmap again to change the "false" to "true" for each line, then restart the trustyai pod.
+```
+oc edit cm trustyai-service-operator-config -n redhat-ods-applications
+```
+and change:
+```
+  lmes-allow-code-execution: "false"
+  lmes-allow-online: "false"
+to
+  lmes-allow-code-execution: "true"
+  lmes-allow-online: "true"
+```
+Then restart the trustai pod so it uses the updated configmap
+```
+oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=0
+```
+and then start it back up again:
+```
+oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=1
+```
+
 6.2. Submit a sample LM-Eval job
 ```
 cat <<EOF | kubectl apply -f -
