@@ -280,7 +280,7 @@ apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
   name: evaljob-sample
-  namespace: lm-eval-test
+  namespace: default
 spec:
   allowOnline: true
   allowCodeExecution: true
@@ -298,11 +298,11 @@ EOF
 ```
 And then watch that it starts and runs:
 ```
-watch oc get pods,lmevaljobs -n lm-eval-test
+watch oc get pods,lmevaljobs -n default
 ```
 And once it pulls the image and runs for about 5 minutes it should look like this:
 ```
-oc get pods,lmevaljobs -n lm-eval-test                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
+oc get pods,lmevaljobs -n default                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
 
 NAME                 READY   STATUS    RESTARTS   AGE
 pod/evaljob-sample   1/1     Running   0          25s
@@ -314,7 +314,7 @@ lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 ## 7. Cleanup
 7.1 Cleanup of your lmevaljob(s), for example
 ```
-oc delete lmevaljob evaljob-sample -n lm-eval-test
+oc delete lmevaljob evaljob-sample -n default
 ```
 7.2 Cleanup of your Kueue resouces, if you want that:
 ```
