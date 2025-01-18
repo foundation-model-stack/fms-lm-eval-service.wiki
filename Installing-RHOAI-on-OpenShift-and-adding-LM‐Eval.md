@@ -8,7 +8,7 @@ Table of Contents
 * [Install the Red Hat OpenShift AI components via DSC](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#3-install-the-red-hat-openshift-ai-components-via-dsc)
 * [Check that everything is running](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#4-check-that-everything-is-running)
 * [TBD - Kueue setup]()
-* [Configure LM-Eval](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-configure-lm-eval)
+* [Online LM-Eval Job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-online-lm-eval-job)
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
 
 ## 0. Prerequisites
@@ -244,7 +244,7 @@ and then start it back up again:
 oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=1
 ```
 
-## 6. Configure LM-Eval
+## 6. Online lm-eval job
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
 6.1 For online jobs (that pull the model from hugging face on their own) you need to turn on 
