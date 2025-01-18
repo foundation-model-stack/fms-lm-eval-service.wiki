@@ -404,6 +404,10 @@ and it'll look like this:
 ```
 lmeval-arceasy-test         0/1     Completed   0          14m
 ```
+7.1.5 Even though the pod is done, it doesn't release the pvc, so the next test might fail if the first pod still exists and the loader job uses a different worker node.  Therefore you should delete the first offline job once you're sure it's completed.
+```
+oc delete lmevaljob lmeval-arceasy-test -n test
+```
 7.2 Testing UNITXT (This takes awhile)
 
 7.2.1 Using the same pvc as above, apply the unitxt loader
