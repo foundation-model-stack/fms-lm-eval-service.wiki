@@ -9,6 +9,7 @@ Table of Contents
 * [Check that everything is running](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#4-check-that-everything-is-running)
 * [TBD - Kueue setup]()
 * [Online LM-Eval Job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-online-lm-eval-job)
+* [Offline testing with unitxt]()
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
 
 ## 0. Prerequisites
@@ -310,28 +311,29 @@ pod/evaljob-sample   1/1     Running   0          25s
 NAME                                               STATE
 lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 ```
+## 7. Offline Testing with Unitxt
 
-## 7. Cleanup
-7.1 Cleanup of your lmevaljob(s), for example
+## 8. Cleanup
+8.1 Cleanup of your lmevaljob(s), for example
 ```
 oc delete lmevaljob evaljob-sample -n default
 ```
-7.2 Cleanup of your Kueue resouces, if you want that:
+8.2 Cleanup of your Kueue resouces, if you want that:
 ```
 oc delete flavor gpu-flavor non-gpu-flavor cpu-flavor
 oc delete cq cq-small
 oc delete lq lq-trainer
 oc delete WorkloadPriorityClass p1 p2
 ```
-7.3 Cleanup of dsc items (if you want that)
+8.3 Cleanup of dsc items (if you want that)
 ```
 oc delete dsc default-dsc
 ```
-7.4 Cleanup of DSCI (if you want that)
+8.4 Cleanup of DSCI (if you want that)
 ```
 oc delete dsci default-dsci
 ```
-7.5 Cleanup of the Operators (if you want that)
+8.5 Cleanup of the Operators (if you want that)
 ```
 oc delete sub servicemeshoperator -n openshift-operators
 oc delete sub serverless-operator -n openshift-serverless
@@ -341,7 +343,7 @@ oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistr
 oc delete sub rhods-operator -n redhat-ods-operator
 oc delete csv rhods-operator.2.16.0 -n redhat-ods-operator
 ```
-7.6 Cleanup of the operatorgroup
+8.6 Cleanup of the operatorgroup
 ```
 oc delete OperatorGroup rhods-operator -n redhat-ods-operator
 
