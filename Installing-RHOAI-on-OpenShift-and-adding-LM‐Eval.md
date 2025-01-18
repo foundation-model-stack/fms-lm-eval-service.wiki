@@ -9,7 +9,7 @@ Table of Contents
 * [Check that everything is running](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#4-check-that-everything-is-running)
 * [TBD - Kueue setup]()
 * [Online LM-Eval Job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-online-lm-eval-job)
-* [Offline testing with unitxt]()
+* [Offline testing with unitxt](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-offline-testing-with-unitxt)
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
 
 ## 0. Prerequisites
@@ -312,11 +312,156 @@ NAME                                               STATE
 lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 ```
 ## 7. Offline Testing with Unitxt
+7.0.1 First change the configmap back to false for online execution and restart the trustyai pod
+```
+oc edit cm trustyai-service-operator-config -n redhat-ods-applications
+```
+and change:
+```
+  lmes-allow-code-execution: "true"
+  lmes-allow-online: "true"
+to
+  lmes-allow-code-execution: "false"
+  lmes-allow-online: "false"
+```
+Then restart the trustai pod so it uses the updated configmap
+```
+oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=0
+```
+and then start it back up again:
+```
+oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=1
+```
+7.0.2 Create a test namespace
+```
+oc create namespace test
+oc project test
+```
+
+7.0.3 Create a pvc to contain the offline models/etc.
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/pvc.yaml
+```
+7.0.4 Check the pvc
+```
+oc get pvc -n test
+```
+And it should look something like this:
+```
+NAME          STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS                   AGE
+lmeval-data   Bound    pvc-6ff1abbf-a995-459a-8e9d-f98e5bf1c2ae   20Gi       RWO            portworx-watson-assistant-sc   29s
+```
+7.1 UNITEXT Testing
+
+7.1.1 Deploy a Pod that will copy the models and datasets to the PVC:
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/disconnected-flan-arceasy.yaml
+```
+7.1.2 Check for when it's complete
+```
+watch oc get pods -n test
+```
+7.1.3 Delete the lmeval-downloader pod once it's complete:
+```
+oc delete pod lmeval-downloader -n test
+```
+7.1.4 Apply the yaml for the ARCEasy
+```
+cat << EOF | oc apply -f -
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: LMEvalJob
+metadata:
+  name: "lmeval-arceasy-test"
+  labels:
+    opendatahub.io/dashboard: "true"
+    lmevaltests: "vllm"
+spec:
+  model: hf
+  modelArgs:
+    - name: pretrained
+      value: "/opt/app-root/src/hf_home/flan"
+  taskList:
+    taskNames:
+      - "arc_easy"
+  logSamples: true
+  offline:
+    storage:
+      pvcName: "lmeval-data"
+  pod:
+    container:
+      env:
+        - name: HF_HUB_VERBOSITY
+          value: "debug"
+        - name: UNITXT_DEFAULT_VERBOSITY
+          value: "debug"
+EOF
+```
+It should start up a pod
+```
+watch oc get pods -n test
+```
+and it'll look like this:
+```
+lmeval-arceasy-test         0/1     Completed   0          14m
+```
+7.2 Testing UNITXT (This takes awhile)
+
+7.2.1 Using the same pvc as above, apply the unitxt loader
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/downloader-flan-20newsgroups.yaml
+```
+7.2.2 Check for when it's complete
+```
+watch oc get pods -n test
+```
+7.2.3 Delete the lmeval-downloader pod
+```
+oc delete pod lmeval-downloader -n test
+```
+7.2.4 Apply the unitxt yml
+```
+cat << EOF | oc apply -f -
+apiVersion: trustyai.opendatahub.io/v1alpha1
+kind: LMEvalJob
+metadata:
+  name: "lmeval-unitxt-test"
+spec:
+  model: hf
+  modelArgs:
+    - name: pretrained
+      value: "/opt/app-root/src/hf_home/flan"
+  taskList:
+    taskRecipes:
+      - card:
+          name: "cards.20_newsgroups_short"
+        template: "templates.classification.multi_class.title"
+  logSamples: true
+  offline:
+    storage:
+      pvcName: "lmeval-data"
+  pod:
+    container:
+      env:
+        - name: HF_HUB_VERBOSITY
+          value: "debug"
+        - name: UNITXT_DEFAULT_VERBOSITY
+          value: "debug"
+EOF
+```
+And the pod should start up:
+```
+watch oc get pods -n test
+```
+And it'll look like this eventually when it's done:
+```
+lmeval-unitxt-test         0/1     Completed   0          14m
+```
 
 ## 8. Cleanup
 8.1 Cleanup of your lmevaljob(s), for example
 ```
 oc delete lmevaljob evaljob-sample -n default
+oc delete lmevaljob lmeval-arceasy-test lmeval-unitxt-test -n test
 ```
 8.2 Cleanup of your Kueue resouces, if you want that:
 ```
