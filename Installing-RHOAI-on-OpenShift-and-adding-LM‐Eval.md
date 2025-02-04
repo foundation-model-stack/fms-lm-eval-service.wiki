@@ -311,6 +311,10 @@ pod/evaljob-sample   1/1     Running   0          25s
 NAME                                               STATE
 lmevaljob.trustyai.opendatahub.io/evaljob-sample   Running
 ```
+To clean it up, do this:
+```
+oc delete lmevaljob evaljob-sample
+```
 ## 7. Offline Testing with Unitxt
 7.0.1 First change the configmap back to false for online execution and restart the trustyai pod
 ```
