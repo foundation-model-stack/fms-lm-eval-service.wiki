@@ -43,7 +43,7 @@ spec:
   name: opendatahub-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: opendatahub-operator.v2.22.0
+  startingCSV: opendatahub-operator.v2.23.0
 EOF
 ```
 
