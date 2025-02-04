@@ -10,7 +10,8 @@ Table of Contents
 * [TBD - Kueue setup]()
 * [Online LM-Eval Job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#6-online-lm-eval-job)
 * [Offline testing with unitxt](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-offline-testing-with-unitxt)
-* [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-on-OpenShift-and-adding-LM%E2%80%90Eval#7-cleanup)
+* [Cleanup](oc delete lmevaljob evaljob-sample -n default
+oc delete lmevaljob lmeval-arceasy-test lmeval-unitxt-test -n test)
 
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.14.17)
