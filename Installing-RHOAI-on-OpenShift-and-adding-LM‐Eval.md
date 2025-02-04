@@ -467,7 +467,7 @@ oc delete csv servicemeshoperator.v2.6.4 -n openshift-operators
 oc delete csv serverless-operator.v1.34.1 -n openshift-serverless
 oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
 oc delete sub rhods-operator -n redhat-ods-operator
-oc delete csv rhods-operator.2.16.0 -n redhat-ods-operator
+oc delete csv rhods-operator.2.16.1 -n redhat-ods-operator
 ```
 8.6 Cleanup of the operatorgroup
 ```
