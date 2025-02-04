@@ -526,7 +526,7 @@ Cleanup of ODH operators (if you want that)  Note!  The csv versions update on o
 ```
 oc delete sub authorino-operator opendatahub-operator servicemeshoperator -n openshift-operators
 oc delete sub serverless-operator -n openshift-serverless
-oc delete csv authorino-operator.v0.13.0 opendatahub-operator.v2.22.0 servicemeshoperator.v2.6.4 -n openshift-operators
-oc delete csv serverless-operator.v1.34.1 -n openshift-serverless
+oc delete csv authorino-operator.v0.13.0 opendatahub-operator.v2.23.0 servicemeshoperator.v2.6.4 -n openshift-operators
+oc delete csv serverless-operator.v1.35.0 -n openshift-serverless
 oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
 ```
