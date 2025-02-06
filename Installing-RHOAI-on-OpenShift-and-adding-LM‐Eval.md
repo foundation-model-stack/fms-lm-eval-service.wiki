@@ -63,7 +63,7 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.4
+  startingCSV: servicemeshoperator.v2.6.5
 EOF
 ```
 and make sure it works:
