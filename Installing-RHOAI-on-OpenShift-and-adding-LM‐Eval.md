@@ -221,7 +221,12 @@ trustyai-service-operator-controller-manager-5745f74966-2hc2z   1/1     Running 
 ## 6. Online lm-eval job
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
-6.1 For online jobs (that pull the model from hugging face on their own) you need to turn on 
+6.1 Create a test namespace. For all the jobs, you need to run them in a namespace other than default for the moment.
+```
+oc create namespace test
+oc project test
+```
+6.2 For online jobs (that pull the model from hugging face on their own) you need to turn on 
 ```
   lmes-allow-code-execution: "true"
   lmes-allow-online: "true"
@@ -254,7 +259,7 @@ apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
   name: "lmeval-glue"
-  namespace: default
+  namespace: test
 spec:
   allowOnline: true
   allowCodeExecution: true
@@ -272,11 +277,11 @@ EOF
 ```
 And then watch that it starts and runs:
 ```
-watch oc get pods,lmevaljobs -n default
+watch oc get pods,lmevaljobs -n test
 ```
 And once it pulls the image and runs for about 5 minutes it should look like this:
 ```
-oc get pods,lmevaljobs -n default                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
+oc get pods,lmevaljobs -n test                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
 
 NAME                 READY   STATUS    RESTARTS   AGE
 pod/lmeval-glue   1/1     Running   0          25s
@@ -286,7 +291,7 @@ lmevaljob.trustyai.opendatahub.io/lmeval-glue   Running
 ```
 To clean it up, do this:
 ```
-oc delete lmevaljob lmeval-glue -n default
+oc delete lmevaljob lmeval-glue -n test
 ```
 
 Another test is "Online-unitxt" you can try:
@@ -296,7 +301,7 @@ apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
   name: "online-unitxt"
-  namespace: default
+  namespace: test
 spec:
   allowOnline: true
   model: hf
@@ -313,11 +318,11 @@ EOF
 ```
 And then watch that it starts and runs:
 ```
-watch oc get pods,lmevaljobs -n default
+watch oc get pods,lmevaljobs -n test
 ```
 To clean it up, do this:
 ```
-oc delete lmevaljob online-unitxt -n default
+oc delete lmevaljob online-unitxt -n test
 ```
 
 
@@ -474,7 +479,7 @@ lmeval-unitxt-test         0/1     Completed   0          14m
 ## 8. Cleanup
 8.1 Cleanup of your lmevaljob(s), for example
 ```
-oc delete lmevaljob evaljob-sample -n default
+oc delete lmevaljob evaljob-sample -n test
 oc delete lmevaljob lmeval-arceasy-test lmeval-unitxt-test -n test
 ```
 8.2 Cleanup of your Kueue resouces, if you want that:
