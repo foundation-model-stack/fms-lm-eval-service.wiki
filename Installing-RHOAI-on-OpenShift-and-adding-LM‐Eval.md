@@ -496,7 +496,7 @@ oc delete dsci default-dsci
 ```
 oc delete sub servicemeshoperator -n openshift-operators
 oc delete sub serverless-operator -n openshift-serverless
-oc delete csv servicemeshoperator.v2.6.4 -n openshift-operators
+oc delete csv servicemeshoperator.v2.6.5 -n openshift-operators
 oc delete csv serverless-operator.v1.35.0 -n openshift-serverless
 oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
 oc delete sub rhods-operator -n redhat-ods-operator
