@@ -258,7 +258,7 @@ cat <<EOF | kubectl apply -f -
 apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
-  name: "lmeval-glue"
+  name: "online-lmeval-glue"
   namespace: test
 spec:
   allowOnline: true
