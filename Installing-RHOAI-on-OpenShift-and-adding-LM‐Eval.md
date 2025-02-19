@@ -233,15 +233,7 @@ oc project test
 ```
 To do that, edit the configmap again to change the "false" to "true" for each line, then restart the trustyai pod.
 ```
-oc edit cm trustyai-service-operator-config -n redhat-ods-applications
-```
-and change:
-```
-  lmes-allow-code-execution: "false"
-  lmes-allow-online: "false"
-to
-  lmes-allow-code-execution: "true"
-  lmes-allow-online: "true"
+kubectl patch configmap trustyai-service-operator-config -n redhat-ods-applications --type merge -p '{"data":{"lmes-allow-online":"true","lmes-allow-code-execution":"true"}}'
 ```
 Then restart the trustai pod so it uses the updated configmap
 ```
@@ -329,15 +321,7 @@ oc delete lmevaljob online-unitxt -n test
 ## 7. Offline Testing with Unitxt
 7.0.1 First change the configmap back to false for online execution and restart the trustyai pod
 ```
-oc edit cm trustyai-service-operator-config -n redhat-ods-applications
-```
-and change:
-```
-  lmes-allow-code-execution: "true"
-  lmes-allow-online: "true"
-to
-  lmes-allow-code-execution: "false"
-  lmes-allow-online: "false"
+kubectl patch configmap trustyai-service-operator-config -n redhat-ods-applications --type merge -p '{"data":{"lmes-allow-online":"false","lmes-allow-code-execution":"false"}}'
 ```
 Then restart the trustai pod so it uses the updated configmap
 ```
