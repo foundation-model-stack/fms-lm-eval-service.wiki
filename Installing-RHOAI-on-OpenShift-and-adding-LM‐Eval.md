@@ -118,7 +118,7 @@ metadata:
   namespace: redhat-ods-operator 
 spec:
   name: rhods-operator
-  channel: stable
+  channel: fast
   installPlanApproval: Automatic 
   source: redhat-operators
   sourceNamespace: openshift-marketplace
