@@ -235,7 +235,19 @@ To do that, edit the configmap again to change the "false" to "true" for each li
 ```
 kubectl patch configmap trustyai-service-operator-config -n redhat-ods-applications --type merge -p '{"data":{"lmes-allow-online":"true","lmes-allow-code-execution":"true"}}'
 ```
-Then restart the trustai pod so it uses the updated configmap
+or
+```
+oc edit cm trustyai-service-operator-config -n redhat-ods-applications
+```
+NOTE: for RHOAI 2.17.0, you have to disable the RHODS operator for the "true" to stick:
+```
+oc scale deploy rhods-operator -n redhat-ods-operator --replicas=0
+```
+Then restart the trustai pod so it uses the updated configmap with either a restart:
+```
+kubectl rollout restart deployment trustyai-service-operator-controller-manager -n redhat-ods-applications
+```
+or scaling the deployment down and up again:
 ```
 oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=0
 ```
