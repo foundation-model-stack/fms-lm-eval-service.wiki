@@ -335,7 +335,11 @@ oc delete lmevaljob online-unitxt -n test
 ```
 kubectl patch configmap trustyai-service-operator-config -n redhat-ods-applications --type merge -p '{"data":{"lmes-allow-online":"false","lmes-allow-code-execution":"false"}}'
 ```
-Then restart the trustai pod so it uses the updated configmap
+Then restart the trustai pod so it uses the updated configmap with either a restart:
+```
+kubectl rollout restart deployment trustyai-service-operator-controller-manager -n redhat-ods-applications
+```
+or scaling the deployment down and up again:
 ```
 oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=0
 ```
