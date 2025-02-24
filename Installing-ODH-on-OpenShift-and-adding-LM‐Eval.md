@@ -260,6 +260,7 @@ EOF
 ### 6. Configure LM-Eval
 See this [Getting started with LM-Eval](https://trustyai-explainability.github.io/trustyai-site/main/lm-eval-tutorial.html) article for the latest info
 
+### Note, for now these steps 6.1-6.3 aren't needed with the latest ODH release
 For right now, to get LM-Eval going, we need to swap in a new pod image by doing these steps
 
 6.1 Turn off the ODH operator so the configmap doesn't get overwritten
