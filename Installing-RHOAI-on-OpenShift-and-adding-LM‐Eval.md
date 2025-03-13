@@ -239,21 +239,18 @@ or
 ```
 oc edit cm trustyai-service-operator-config -n redhat-ods-applications
 ```
-NOTE: for RHOAI 2.17.0, you have to disable the RHODS operator for the "true" to stick:
+
+NOTE: for RHOAI 2.17.0 and 2.18.0 you have to change this setting in the cm so the rhoaid operator doesn't overwrite your cm:
 ```
-oc scale deploy rhods-operator -n redhat-ods-operator --replicas=0
+oc edit cm trustyai-service-operator-config -n redhat-ods-applications
 ```
-Then restart the trustai pod so it uses the updated configmap with either a restart:
+and append under metatdata:annotations:
+```
+opendatahub.io/managed: "false"
+```
+Restart the trustyai operator
 ```
 kubectl rollout restart deployment trustyai-service-operator-controller-manager -n redhat-ods-applications
-```
-or scaling the deployment down and up again:
-```
-oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=0
-```
-and then start it back up again:
-```
-oc scale deploy trustyai-service-operator-controller-manager -n redhat-ods-applications --replicas=1
 ```
 
 6.2. Submit a sample LM-Eval job
