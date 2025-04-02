@@ -47,7 +47,7 @@ EOF
 ```
 1.3 Install Servicemesh operator
 
-### Note, if you are installing in production, you probably want `installPlanApproval: Manual` so that you're not surprised with operator updates until you've had chance to verify them on a dev/stage server frist.
+### Note, if you are installing in production, you probably want `installPlanApproval: Manual` so that you're not surprised with operator updates until you've had chance to verify them on a dev/stage server first.
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
@@ -109,6 +109,8 @@ watch oc get pods,csv -n openshift-serverless
 ```
 
 1.5 Create a subscription (Recommend changing installPlanApproval to Manual in production)
+
+Note: If you want the Stable RHOAI 2.16.x version instead, change the channel below from `fast` to `stable`
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
