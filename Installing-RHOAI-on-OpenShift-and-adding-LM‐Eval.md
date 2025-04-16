@@ -322,7 +322,9 @@ spec:
     taskRecipes:
     - card:
         name: "cards.wnli"
-      template: "templates.classification.multi_class.relation.default"
+      #template: "templates.classification.multi_class.relation.default"
+      template:
+        name: "templates.classification.multi_class.relation.default"
   logSamples: true
 EOF
 ```
@@ -363,7 +365,9 @@ spec:
     taskRecipes:
       - card:
           name: "cards.20_newsgroups_short"
-        template: "templates.classification.multi_class.title"
+        #template: "templates.classification.multi_class.title"
+        template:
+          name: "templates.classification.multi_class.relation.default"
   logSamples: true
 EOF
 ```
@@ -500,7 +504,9 @@ spec:
     taskRecipes:
       - card:
           name: "cards.20_newsgroups_short"
-        template: "templates.classification.multi_class.title"
+        #template: "templates.classification.multi_class.title"
+        template:
+          name: "templates.classification.multi_class.relation.default"
   logSamples: true
   offline:
     storage:
