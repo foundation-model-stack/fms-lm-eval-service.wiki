@@ -108,6 +108,54 @@ And then check it with:
 watch oc get pods,csv -n openshift-serverless
 ```
 
+Note, there might be at least two more pre-reqs for OC 2.19.0
+
+Authorinio:
+```
+cat << EOF | oc apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  creationTimestamp: "2025-04-16T16:24:30Z"
+  generation: 1
+  labels:
+    operators.coreos.com/authorino-operator.openshift-operators: ""
+  name: authorino-operator
+  namespace: openshift-operators
+  resourceVersion: "366895"
+  uid: d23b99b6-4493-45bd-8b74-9ef2a2e1fd9d
+spec:
+  channel: stable
+  installPlanApproval: Automatic
+  name: authorino-operator
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  startingCSV: authorino-operator.v1.2.1
+EOF
+```
+And kiali-ossm 
+```
+cat << EOF | oc apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  creationTimestamp: "2025-04-16T16:29:49Z"
+  generation: 1
+  labels:
+    operators.coreos.com/kiali-ossm.openshift-operators: ""
+  name: kiali-ossm
+  namespace: openshift-operators
+  resourceVersion: "367134"
+  uid: 1f44a8bf-ca4e-4415-b70c-203c9b4f64bb
+spec:
+  channel: stable
+  installPlanApproval: Automatic
+  name: kiali-ossm
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  startingCSV: kiali-operator.v2.4.4
+EOF
+```
 1.5 Create a subscription (Recommend changing installPlanApproval to Manual in production)
 
 Note: If you want the Stable RHOAI 2.16.x version instead, change the channel below from `fast` to `stable`
