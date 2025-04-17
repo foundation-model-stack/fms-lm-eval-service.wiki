@@ -367,7 +367,7 @@ spec:
           name: "cards.20_newsgroups_short"
         #template: "templates.classification.multi_class.title"
         template:
-          name: "templates.classification.multi_class.relation.default"
+          name: "templates.classification.multi_class.title"
   logSamples: true
 EOF
 ```
