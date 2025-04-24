@@ -337,14 +337,14 @@ And once it pulls the image and runs for about 5 minutes it should look like thi
 oc get pods,lmevaljobs -n test                                                                                                 api.jim414fips.cp.fyre.ibm.com: Tue Oct 29 14:58:47 2024
 
 NAME                 READY   STATUS    RESTARTS   AGE
-pod/lmeval-glue   1/1     Running   0          25s
+pod/online-lmeval-glue   1/1     Running   0          25s
 
 NAME                                               STATE
 lmevaljob.trustyai.opendatahub.io/lmeval-glue   Running
 ```
 To clean it up, do this:
 ```
-oc delete lmevaljob lmeval-glue -n test
+oc delete lmevaljob online-lmeval-glue -n test
 ```
 
 Another test is "Online-unitxt" you can try:
