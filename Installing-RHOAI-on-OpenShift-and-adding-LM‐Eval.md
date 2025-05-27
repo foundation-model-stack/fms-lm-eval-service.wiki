@@ -63,7 +63,7 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.5
+  startingCSV: servicemeshoperator.v2.6.7
 EOF
 ```
 and make sure it works:
@@ -108,7 +108,7 @@ And then check it with:
 watch oc get pods,csv -n openshift-serverless
 ```
 
-Note, there might be at least two more pre-reqs for OC 2.19.0
+Note, there might be at least two more pre-reqs for OC 2.19+
 
 Authorinio:
 ```
@@ -130,7 +130,7 @@ spec:
   name: authorino-operator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: authorino-operator.v1.2.1
+  startingCSV: authorino-operator.v1.2.2
 EOF
 ```
 And kiali-ossm 
@@ -290,7 +290,7 @@ or
 oc edit cm trustyai-service-operator-config -n redhat-ods-applications
 ```
 
-NOTE: for RHOAI 2.17.0 and 2.18.0 you have to change this setting in the cm so the rhoaid operator doesn't overwrite your cm:
+NOTE: for RHOAI 2.17.0, 2.18.0, 2.19.0, and 2.20.0: you have to change this setting in the cm so the rhoaid operator doesn't overwrite your cm:
 ```
 oc edit cm trustyai-service-operator-config -n redhat-ods-applications
 ```
