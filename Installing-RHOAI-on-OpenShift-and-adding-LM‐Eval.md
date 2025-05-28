@@ -63,7 +63,6 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.7
 EOF
 ```
 and make sure it works:
@@ -130,7 +129,6 @@ spec:
   name: authorino-operator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: authorino-operator.v1.2.2
 EOF
 ```
 And kiali-ossm 
@@ -153,7 +151,6 @@ spec:
   name: kiali-ossm
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: kiali-operator.v2.4.4
 EOF
 ```
 1.5 Create a subscription (Recommend changing installPlanApproval to Manual in production)
