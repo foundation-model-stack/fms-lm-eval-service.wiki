@@ -25,7 +25,7 @@ oc login --token=sha256~OgYOYAA0ONu.... --server=https://api.jim414.cp.fyre.ibm.
 0.4 Also need GPU prereqs from here:  https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/index.html
 
 ## 1. Install the Red Hat OpenShift AI Operator 
-1.1 Create a namespace:
+1.1 Create a namespace and OperatorGroup:
 ```
 cat << EOF | oc apply -f -
 apiVersion: v1
@@ -33,10 +33,6 @@ kind: Namespace
 metadata:
   name: redhat-ods-operator 
 EOF
-```
-
-1.2 Create an OperatorGroup
-```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1
 kind: OperatorGroup
@@ -45,7 +41,8 @@ metadata:
   namespace: redhat-ods-operator
 EOF
 ```
-1.3 Install Servicemesh operator
+
+1.2 Install Servicemesh operator
 
 ### Note, if you are installing in production, you probably want `installPlanApproval: Manual` so that you're not surprised with operator updates until you've had chance to verify them on a dev/stage server first.
 ```
@@ -74,7 +71,7 @@ and it should look something like this:
 NAME                              READY   STATUS    RESTARTS   AGE
 istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          13m
 ```
-1.4 Install the serverless operator
+1.3 Install the serverless operator
 ```
 cat <<EOF | kubectl apply -f -
 ---
@@ -153,7 +150,7 @@ spec:
   sourceNamespace: openshift-marketplace
 EOF
 ```
-1.5 Create a subscription (Recommend changing installPlanApproval to Manual in production)
+1.4 Create a subscription (Recommend changing installPlanApproval to Manual in production)
 
 Note: If you want the Stable RHOAI 2.16.x version instead, change the channel below from `fast` to `stable`
 ```
