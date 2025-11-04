@@ -532,6 +532,7 @@ oc delete sub kiali-ossm -n openshift-operators
 oc delete sub rhods-operator -n redhat-ods-operator
 oc delete csv servicemeshoperator.v2.6.11 -n openshift-operators
 oc delete csv serverless-operator.v1.36.1 -n openshift-serverless
+oc delete csv authorino-operator.v1.2.3 kiali-operator.v2.11.4  -n redhat-ods-applications-auth-provider
 oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
 oc delete csv rhods-operator.2.25.0 -n redhat-ods-operator
 ```
