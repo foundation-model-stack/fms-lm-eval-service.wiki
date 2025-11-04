@@ -410,7 +410,7 @@ cat << EOF | oc apply -f -
 apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
-  name: "lmeval-arceasy-test"
+  name: "offline-lmeval-arceasy-test"
   labels:
     opendatahub.io/dashboard: "true"
     lmevaltests: "vllm"
@@ -441,11 +441,11 @@ watch oc get pods -n test
 ```
 and it'll look like this:
 ```
-lmeval-arceasy-test         0/1     Completed   0          14m
+offline-lmeval-arceasy-test         0/1     Completed   0          14m
 ```
 7.1.5 Even though the pod is done, it doesn't release the pvc, so the next test might fail if the first pod still exists and the loader job uses a different worker node.  Therefore you should delete the first offline job once you're sure it's completed.
 ```
-oc delete lmevaljob lmeval-arceasy-test -n test
+oc delete lmevaljob offline-lmeval-arceasy-test -n test
 ```
 7.2 Testing UNITXT (This takes awhile)
 
@@ -506,7 +506,7 @@ offline-lmeval-unitxt-test         0/1     Completed   0          14m
 8.1 Cleanup of your lmevaljob(s), for example
 ```
 oc delete lmevaljob evaljob-sample -n test
-oc delete lmevaljob lmeval-arceasy-test offline-lmeval-unitxt-test -n test
+oc delete lmevaljob offline-lmeval-arceasy-test offline-lmeval-unitxt-test -n test
 ```
 8.2 Cleanup of your Kueue resouces, if you want that:
 ```
