@@ -527,11 +527,13 @@ oc delete dsci default-dsci
 ```
 oc delete sub servicemeshoperator -n openshift-operators
 oc delete sub serverless-operator -n openshift-serverless
-oc delete csv servicemeshoperator.v2.6.5 -n openshift-operators
-oc delete csv serverless-operator.v1.35.0 -n openshift-serverless
-oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
+oc delete sub authorino-operator -n openshift-operators
+oc delete sub kiali-ossm -n openshift-operators
 oc delete sub rhods-operator -n redhat-ods-operator
-oc delete csv rhods-operator.2.16.1 -n redhat-ods-operator
+oc delete csv servicemeshoperator.v2.6.11 -n openshift-operators
+oc delete csv serverless-operator.v1.36.1 -n openshift-serverless
+oc delete crd servicemeshcontrolplanes.maistra.io  servicemeshmemberrolls.maistra.io servicemeshmembers.maistra.io servicemeshpeers.federation.maistra.io  servicemeshpolicies.authentication.maistra.io  servicemeshrbacconfigs.rbac.maistra.io lmevaljobs.trustyai.opendatahub.io
+oc delete csv rhods-operator.2.25.0 -n redhat-ods-operator
 ```
 8.6 Cleanup of the operatorgroup
 ```
