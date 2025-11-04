@@ -467,7 +467,7 @@ cat << EOF | oc apply -f -
 apiVersion: trustyai.opendatahub.io/v1alpha1
 kind: LMEvalJob
 metadata:
-  name: "lmeval-unitxt-test"
+  name: "offline-lmeval-unitxt-test"
 spec:
   model: hf
   modelArgs:
@@ -499,14 +499,14 @@ watch oc get pods -n test
 ```
 And it'll look like this eventually when it's done:
 ```
-lmeval-unitxt-test         0/1     Completed   0          14m
+offline-lmeval-unitxt-test         0/1     Completed   0          14m
 ```
 
 ## 8. Cleanup
 8.1 Cleanup of your lmevaljob(s), for example
 ```
 oc delete lmevaljob evaljob-sample -n test
-oc delete lmevaljob lmeval-arceasy-test lmeval-unitxt-test -n test
+oc delete lmevaljob lmeval-arceasy-test offline-lmeval-unitxt-test -n test
 ```
 8.2 Cleanup of your Kueue resouces, if you want that:
 ```
