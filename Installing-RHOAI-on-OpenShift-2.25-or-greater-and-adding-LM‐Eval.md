@@ -524,3 +524,40 @@ oc delete csv rhods-operator.2.25.0 -n redhat-ods-operator
 ```
 oc delete OperatorGroup rhods-operator -n redhat-ods-operator
 
+# Getting the dashboard up and running
+Note, I'm getting info about this from:
+https://docs.redhat.com/en/documentation/red_hat_openshift_ai_cloud_service/1/html/monitoring_data_science_models/evaluating-large-language-models_monitor#performing-model-evaluations-in-the-dashboard_monitor
+
+1.  oc edit dsc and change dashboard to managed like this:
+```
+oc edit dsc default-dsc 
+```
+and change the dashboard to managed:
+```
+    dashboard:
+      managementState: Managed
+```
+2.  edit the dashboard cr
+```
+oc edit odhdashboardconfig odh-dashboard-config -n redhat-ods-applications
+```
+and add this line in the dahboardConfig spec:
+```
+    disableLMEval: false
+```
+3.  Note you might have to restart the dashboard pods after this, I'm not sure
+```
+oc get pods -n redhat-ods-applications 
+```
+
+4.  Get the route for the dashboard:
+```
+oc get route -n redhat-ods-applications
+```
+and then put this host url into the in the browser, for example
+```
+http://rhods-dashboard-redhat-ods-applications.apps.jim416.cp.fyre.ibm.com
+
+5. Click on Models --> Model evaluation runs
+
+
