@@ -561,4 +561,6 @@ http://rhods-dashboard-redhat-ods-applications.apps.jim416.cp.fyre.ibm.com
 
 5. Click on Models --> Model evaluation runs
 
+6.  Install trustyaiservice in your project.  I'm going to do it to "test"
+
 
