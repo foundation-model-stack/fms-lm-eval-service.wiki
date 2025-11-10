@@ -556,7 +556,7 @@ oc get pods -n redhat-ods-applications
 oc get route -n redhat-ods-applications
 ```
 and then put this host url into the in the browser, for example
-```
+
 http://rhods-dashboard-redhat-ods-applications.apps.jim416.cp.fyre.ibm.com
 
 5. Click on Models --> Model evaluation runs
