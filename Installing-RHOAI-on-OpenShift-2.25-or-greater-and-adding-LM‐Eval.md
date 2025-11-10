@@ -563,4 +563,65 @@ http://rhods-dashboard-redhat-ods-applications.apps.jim416.cp.fyre.ibm.com
 
 6.  Install trustyaiservice in your project.  I'm going to do it to "test"
 
+# Deploying a Model
+1. I've done all the steps to get RHOAI and the dashboard up.
+
+2. I'm watching this video [Guide to Deploying AI Models on Red Hat OpenShift AI](https://www.youtube.com/watch?v=5AjJAGDDDDQ)
+
+2.1 oc login into the server on the cli
+
+https://github.com/IsaiahStapleton/rhoai-model-deployment-guide
+
+2.2 On the server
+```
+mkdir JIM ; cd JIM
+git clone https://github.com/IsaiahStapleton/rhoai-model-deployment-guide.git
+cd rhoai-model-deployment-guide/
+oc create project test ; oc project test
+```
+2.3 Apply minio
+```
+oc apply -f minio-setup.yaml
+```
+and check it:
+```
+oc get pods,routes
+```
+3. Download a model
+
+3.1 go to hugging face and find a good granite model
+
+        https://huggingface.co/ibm-granite/granite-4.0-h-micro/tree/main
+
+3.2 First you need to login to Hugging face and generate an access token:
+```
+        1. Navigate to settings -> access tokens
+        2. Select create new token
+        3. For token type, select Read and then give it a name
+        4. Copy the token
+```
+4. Download the model on your laptop
+```
+cd /Users/jamesbusche/projects/LM-EVAL
+git clone https://jbusche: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@huggingface.co/ibm-granite/granite-4.0-h-micro
+```
+5. Upload the model to the S3 Minio storage
+
+5.1 Login to the mini ui from oc get routes -n test
+```
+oc get route -n test |grep minio-ui
+```
+minio-ui    minio-ui-test.apps.jim4162.cp.fyre.ibm.com           minio-service   ui     edge/Redirect   None
+
+Put in the browser the output, for example: https://minio-ui-test.apps.jim4162.cp.fyre.ibm.com/
+user = minio
+password = mino123
+
+5.2 Create a bucket with a name. He suggestions "models"
+
+5.3 Click on Upload Folder. Pick the laptop folder where hugging face was downloaded.
+
+folder would be:  /Users/jamesbusche/projects/LM-EVAL/granite-4.0-h-micro
+
+
 
