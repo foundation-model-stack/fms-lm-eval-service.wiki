@@ -623,5 +623,63 @@ password = mino123
 
 folder would be:  /Users/jamesbusche/projects/LM-EVAL/granite-4.0-h-micro
 
+6. Deploying the model on RHOAI
+
+        6.1 Login to your RHOAI dashboard
+```
+        oc get route -n redhat-ods-applications
+```
+        https://rhods-dashboard-redhat-ods-applications.apps.jim4162.cp.fyre.ibm.com
+
+        kubeadmin/PTUiG-k6chu-GCFrS-mS8XL
+
+        6.2 within your Data Science project (test), navigate to connections and select create a connection
+
+        6.3 fill in the following values:
+        
+        get the endpoint from: 
+```
+        oc get route -n test |grep minio-api
+```
+        minio-api   minio-api-test.apps.jim4162.cp.fyre.ibm.com          minio-service   api    edge/Redirect   None
+        
+```        
+        Connection type: S3 compatible object storage - v1
+        Connection name: My Data Connection
+        Access key: minio
+        secret key: minio123
+        Endpoint: https://minio-ui-test.apps.jim4162.cp.fyre.ibm.com
+        Region: (leaving blank)
+        Bucket: models
+```        
+        7. Deploy your model
+
+        7.1 Navigate to models under your project to deploy a model
+```
+        • Model deployment name: demo-granite
+        • Serving runtime: vLLM ServingRuntime for KServe
+        • Model server size: You can select whatever size you wish, for this guide I will keep the small size
+        • Accelerator: Select NVIDIA GPU
+        • Model route: Select check box for "Make deployed models available through an external route" this will enable us to send requests to the model endpoint from outside the cluster
+        • Token authentication: Select check box for "Require token authentication" this makes it so that sending requests to the model endpoint requires a token, which is important for security. You can leave the service account name as default-name
+        • Source model location: Select the data connection that you set up in step 4.1 (My Data Connection). Then provide it the path to your model. (granite-4.0-h-micro)
+```
+        7.2 Hit Deploy
+        
+        8. I can see that it is starting…
+```
+        oc get pods
+```
+```
+        NAME                                      READY   STATUS       RESTARTS      AGE
+        demo-granite-predictor-668b5b7c47-bkx76   0/2     Init:Error   2 (31s ago)   74s
+        minio-6fbc45498-cj8th                     1/1     Running      0             20h
+```        
+        
+        I'm getting this:
+```
+        oc logs -f demo-granite-predictor-668b5b7c47-bkx76 -c storage-initializer
+```        
+        botocore.exceptions.SSLError: SSL validation failed for https://minio-api-test.apps.jim4162.cp.fyre.ibm.com/models?prefix=granite-4.0-h-micro&encoding-type=url [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1006)
 
 
