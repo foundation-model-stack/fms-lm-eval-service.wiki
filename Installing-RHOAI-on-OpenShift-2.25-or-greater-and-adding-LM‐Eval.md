@@ -538,6 +538,19 @@ and change the dashboard to managed:
     dashboard:
       managementState: Managed
 ```
+Also change these things to managed too:
+```
+codeflare:
+datasciencepipelines:
+Managed
+ray:
+trainingoperator:
+workbenches:
+kueue:
+modelmeshserving:
+datasciencepipelines:
+```
+
 2.  edit the dashboard cr
 ```
 oc edit odhdashboardconfig odh-dashboard-config -n redhat-ods-applications
