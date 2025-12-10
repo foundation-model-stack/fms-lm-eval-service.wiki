@@ -11,7 +11,7 @@ Table of Contents
 * [Online LM-Eval Job](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#6-online-lm-eval-job)
 * [Offline testing with unitxt](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#7-offline-testing-with-unitxt)
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#8-cleanup)
-* [Dashboard](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#deploying-a-model)
+* [Dashboard](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#getting-the-dashboard-up-and-running)
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.20.5)
 
