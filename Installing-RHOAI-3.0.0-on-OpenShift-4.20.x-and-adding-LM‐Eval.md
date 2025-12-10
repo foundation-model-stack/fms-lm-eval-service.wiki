@@ -124,8 +124,8 @@ spec:
     trustyai:
       eval:
         lmeval:
-          permitCodeExecution: deny
-          permitOnline: deny
+          permitCodeExecution: allow
+          permitOnline: allow
       managementState: Managed
     workbenches:
       managementState: Managed
