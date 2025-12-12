@@ -148,12 +148,18 @@ watch oc get pods -n redhat-ods-applications
 ```
 Will return:
 ```
-NAME                                                            READY   STATUS    RESTARTS   AGE
-kserve-controller-manager-7784c9878b-4fkv9                      1/1     Running   0          51s
-kubeflow-training-operator-cb487d469-s78ch                      1/1     Running   0          2m11s
-kueue-controller-manager-5fb585c7c4-zpdcj                       1/1     Running   0          4m21s
-odh-model-controller-7b57f4b9d8-ztrgx                           1/1     Running   0          5m6s
-trustyai-service-operator-controller-manager-5745f74966-2hc2z   1/1     Running   0          2m16
+NAME                                                              READY   STATUS    RESTARTS   AGE
+data-science-pipelines-operator-controller-manager-575f788ht6h4   1/1     Running   0          5m
+kserve-controller-manager-64b497ccdd-2b276                        1/1     Running   0          4m40s
+kubeflow-training-operator-64664c57b-6qb9p                        1/1     Running   0          4m51s
+kuberay-operator-66c9dc86f6-hlcwd                                 1/1     Running   0          4m44s
+model-registry-operator-controller-manager-55cdf79bc6-5vxq5	  1/1     Running   0          4m59s
+notebook-controller-deployment-6697968bbf-9clnc                   1/1     Running   0          4m56s
+odh-model-controller-58dfc575d7-6cvhh                             1/1     Running   0          5m
+odh-notebook-controller-manager-6c65f4d46f-ntl9m                  1/1     Running   0          4m58s
+rhods-dashboard-6c8744b89-f9ggh                                   4/4     Running   0          4m55s
+rhods-dashboard-6c8744b89-t7f8j                                   4/4     Running   0          4m55s
+trustyai-service-operator-controller-manager-58d9bc5459-4p8g9     1/1     Running   0          4m41s
 ```
 
 ## 6. Online lm-eval job
