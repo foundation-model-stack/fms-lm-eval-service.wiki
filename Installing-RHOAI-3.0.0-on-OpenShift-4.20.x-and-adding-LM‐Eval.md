@@ -13,7 +13,7 @@ Table of Contents
 * [Cleanup](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#8-cleanup)
 * [Dashboard](https://github.com/foundation-model-stack/fms-lm-eval-service/wiki/Installing-RHOAI-3.0.0-on-OpenShift-4.20.x-and-adding-LM%E2%80%90Eval#getting-the-dashboard-up-and-running)
 ## 0. Prerequisites
-0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.20.5)
+0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.20.5.  I don't know if 3.0.0 works with any OC version older...)
 
 0.2 Logged onto the OpenShift UI. Note, I install everything from the command line, but I need the UI to get the "Copy login command" to get the oc login token.
 
@@ -23,6 +23,46 @@ oc login --token=sha256~OgYOYAA0ONu.... --server=https://api.jim414.cp.fyre.ibm.
 ```
 ## Note: If you have a GPU cluster:
 0.4 Also need GPU prereqs from here:  https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/index.html
+
+## If you want to run LM-Eval offlline, you need to have a pvc.  This is how I did it on my 4.20.5 cluster
+0.5 Install Portworx with these steps:
+0.5.1 Login to the openshift console and click on:
+```
+Ecosystem --> Software catalog
+```
+and search for `portworx` and click install with all the defaults.
+
+0.5.2 Approve the install
+
+0.5.3 Click on "Create StorageCluster" and accept the defaults, click Create at the bottom.
+
+0.5.4 Watch the status of the portworx storage cluster in the console, or you can issue a command line query like this:
+```
+oc get storagecluster -n openshift-operators
+```
+Which will return:
+```
+NAME       CLUSTER UUID   STATUS         VERSION   AGE
+portworx                  Initializing   3.5.0     102s
+```
+0.5.5 Configure one of the existing storage classes as default.  Let's try this:
+```
+oc patch sc px-csi-db -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
+```
+0.5.6 Create the test namespace and switch to it:
+```
+oc create namespace test
+oc project test
+```
+0.5.7 Now make a pvc and see if it works:
+```
+oc apply -f https://raw.githubusercontent.com/trustyai-explainability/reference/refs/heads/main/lm-eval/resources/pvc.yaml
+```
+0.5.8 Check the pvc
+```
+oc get pvc -n test
+```
+
 
 ## 1. Install the Red Hat OpenShift AI Operator 
 1.1 Create a namespace and OperatorGroup:
