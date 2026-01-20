@@ -38,7 +38,7 @@ and search for `portworx` and click install with all the defaults.
 
 0.5.4 Watch the status of the portworx storage cluster in the console, or you can issue a command line query like this:
 ```
-oc get storagecluster -n openshift-operators
+watch oc get storagecluster,pods -n openshift-operators
 ```
 Which will return:
 ```
